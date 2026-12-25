@@ -1,0 +1,17 @@
+# Practice detach: prints the build number and whether the dummy secret is still there (never its value).
+name: Detach check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          S: ${{ secrets.TEST_SECRET }}
+        run: |
+          echo "Run number: $GITHUB_RUN_NUMBER"
+          if [ "$S" = hello ]; then echo "Secret: present and unchanged"
+          elif [ -n "$S" ]; then echo "Secret: present but different"
+          else echo "Secret: MISSING"; fi
